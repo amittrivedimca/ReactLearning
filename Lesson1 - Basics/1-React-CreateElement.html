@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <title>React Example 1</title>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <!-- <script type="module">
+        import React from "https://esm.sh/react" // React is a class, esm is CDN
+        import { createRoot } from "https://esm.sh/react-dom/client" // createRoot is a function
+
+        const obj = React.createElement(
+            'h1', // element name
+            {'id': 'myMsg', 'title': 'My Message'}, // javascript object with properties which will become attributes
+            'Hello React !' // Child content
+        );
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(obj);
+    </script> -->
+
+    <!-- Same code as above using an import map to reuse URLs. -->
+    <script type="importmap">
+    {
+        "imports":{
+            "react" : "https://esm.sh/react",
+            "react-dom/client" : "https://esm.sh/react-dom/client" 
+        }
+    }
+    </script>
+
+    <script type="module">
+        import React from "react" // React is a class, uses alias importmap
+        import { createRoot } from "react-dom/client" // createRoot is a function
+
+        const obj = React.createElement(
+            'h1', // element name
+            {'id': 'myMsg', 'title': 'My Message'}, // javascript object with properties which will become attributes
+            'Hello React !' // Child content
+        );
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(obj);
+    </script>
+
+</body>

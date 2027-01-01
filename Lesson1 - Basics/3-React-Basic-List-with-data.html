@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <title>React Example 3 - List with array variable</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- Same code as above using an import map to reuse URLs. -->
+    <script type="importmap">
+    {
+        "imports":{
+            "react" : "https://esm.sh/react",
+            "react-dom/client" : "https://esm.sh/react-dom/client" 
+        }
+    }
+    </script>
+
+    <script type="module">
+        import React from "react" // React is a class, uses alias importmap
+        import { createRoot } from "react-dom/client" // createRoot is a function
+
+        const products = ['Shirt','T-Shirt','Pent'];
+
+        const prodList = React.createElement('ul',null,
+                // 2.1
+                products.map((p,i) => React.createElement('li',null,p)), // render using data and map function
+                // React.createElement('li',null,'Shirt'),
+                // React.createElement('li',null,'T-Shirt'),
+                // React.createElement('li',null,'Pent')),
+                );
+
+        // retailer contains virtual dom
+        const retailer = React.createElement('div', {'id': 'retailerInfo',}, 
+            // All Child under div
+            //1. Child content h1
+            React.createElement('h1', null, 'Catalog'),
+            //2. Child content ul
+            prodList,
+            //3. Child content h1
+            React.createElement('h1', null, 'Shops'),
+            // 4
+            React.createElement('ul',null,
+                // 4.1
+                React.createElement('li',null,'London'),
+                React.createElement('li',null,'Paris'))
+        );
+
+        const root = createRoot(document.getElementById('root'));
+        // virtual dom is rendered here
+        // can be seen in chrome react extension
+        root.render(retailer);
+    </script>
+
+</body>

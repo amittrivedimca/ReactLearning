@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <title>React Lesson 3.2 Function Component - Pasing Properties</title>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <!-- Same code as above using an import map to reuse URLs. -->
+    <script type="importmap">
+    {
+        "imports":{
+            "react" : "https://esm.sh/react",
+            "react-dom/client" : "https://esm.sh/react-dom/client" 
+        }
+    }
+    </script>
+
+    <script type="module">
+        import React from "react" // React is a class, uses alias importmap
+        import { createRoot } from "react-dom/client" // createRoot is a function
+
+        const products = [
+            { id: 1, name: 'Product 1' },
+            { id: 2, name: 'Product 2' },
+            { id: 3, name: 'Product 3' }
+        ];
+
+        const shops = [
+            { id: 1, name: 'London' },
+            { id: 2, name: 'Paris' },
+            { id: 3, name: 'New York' }
+        ];
+
+        //function ItemList(props) {
+        function ItemList({ items, isOrdered }) { // destructuring props object to get items and isOrdered
+            //const isOrdered = props.isOrdered; // access using props
+
+            return React.createElement(
+                isOrdered ? 'ol' : 'ul', null,
+                //props.items.map(item =>
+                items.map(item =>
+                    React.createElement('li', { key: item.id }, item.name)
+                )
+            );
+        }
+
+        function App() {
+            return React.createElement(
+                'div', null,
+                React.createElement('h1', null, 'Catalog'),
+                React.createElement(ItemList, { items: products, isOrdered: true }),
+                React.createElement('h1', null, 'Shops'),
+                React.createElement(ItemList, { items: shops, isOrdered: false })
+            );
+        }        
+
+        const app = React.createElement(App, null);
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(app);
+
+        const obj = { first: 'f', b: 2, c: 3, last: 'l' };
+        const { first, last, c } = obj; // destructuring assignment
+        console.log(first, last, c); // f l 3
+
+    </script>
+
+</body>

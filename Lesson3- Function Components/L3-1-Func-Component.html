@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <title>React Lesson 3.1 Function Component</title>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <!-- Same code as above using an import map to reuse URLs. -->
+    <script type="importmap">
+    {
+        "imports":{
+            "react" : "https://esm.sh/react",
+            "react-dom/client" : "https://esm.sh/react-dom/client" 
+        }
+    }
+    </script>
+
+    <script type="module">
+        import React from "react" // React is a class, uses alias importmap
+        import { createRoot } from "react-dom/client" // createRoot is a function
+
+
+        function ProductList() {
+            // override the render method of React.Component
+            return React.createElement(
+                'ul', null, 
+                React.createElement('li', null, 'Product 1'),
+                    React.createElement('li', null, 'Product 2'),
+                    React.createElement('li', null, 'Product 3')
+                );
+            }
+
+        function ShopsList() {
+            return React.createElement(
+                'ul', null, 
+                    React.createElement('li', null, 'London'),
+                    React.createElement('li', null, 'Paris'),
+                    React.createElement('li', null, 'New York')
+                );
+            }
+
+        function App() {
+            return React.createElement(
+                    'div', null,
+                    React.createElement('h1', null, 'Catalog'),
+                    React.createElement(ProductList, null),
+                    React.createElement('h1', null, 'Shops'),
+                    React.createElement(ShopsList, null)
+                );
+            }
+
+        const app = React.createElement(App, null);
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(app);
+
+    </script>
+
+</body>

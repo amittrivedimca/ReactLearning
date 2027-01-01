@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <title>React Example 4 - My Library</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script>
+        class Book {
+            constructor(title, author) {
+                this.title = title;
+                this.author = author;
+            }
+
+            toString(includeTitle = true) {
+                return `${includeTitle ? this.title : ''} - ${this.author}`;
+            }
+        }
+
+        class Film {
+            constructor(name, genre, blurb) {
+                this.name = name;
+                this.genre = genre;
+                this.blurb = blurb;
+            }
+
+            toString(includeName = true) {
+                return `${includeName ? this.name : ''} is a ${this.genre} film. ${this.blurb}`;
+            }
+        }     
+
+    </script>    
+
+    <!-- Same code as above using an import map to reuse URLs. -->
+    <script type="importmap">
+    {
+        "imports":{
+            "react" : "https://esm.sh/react",
+            "react-dom/client" : "https://esm.sh/react-dom/client" 
+        }
+    }
+    </script>
+
+    <script type="module">
+        import React from "react" // React is a class, uses alias importmap
+        import { createRoot } from "react-dom/client" // createRoot is a function
+
+        const Books = [
+            new Book('The Great Gatsby', 'F. Scott Fitzgerald'),
+            new Book('To Kill a Mockingbird', 'Harper Lee'),
+            new Book('1984', 'George Orwell')
+        ];
+
+        const Films = [
+            new Film('Inception', 'Science Fiction', 'A mind-bending thriller about dreams within dreams.'),
+            new Film('The Shawshank Redemption', 'Drama', 'A story of hope and friendship in a prison setting.'),
+            new Film('The Godfather', 'Crime', 'An epic tale of a mafia family and their rise to power.')
+        ];
+
+        const filmList = React.createElement('ul', null,
+            Films.map((p, i) => React.createElement('li', { key: i, title: p.toString() }, p.name)) // render using data and map function                
+                );
+
+        const bookList = React.createElement('ul', null,            
+            Books.map((p, i) => React.createElement('li', { key: i, title: p.toString() }, p.title)) 
+        );
+
+        // retailer contains virtual dom
+        const library = React.createElement('div', { 'id': 'libraryInfo',}, 
+            // All Child under div
+            React.createElement('h1', null, 'My Library'),            
+            React.createElement('h2', null, 'Films'),
+            //2. Child content ul
+            filmList,            
+            React.createElement('h2', null, 'Books'),
+            bookList
+        );
+
+        const root = createRoot(document.getElementById('root'));
+        // virtual dom is rendered here
+        // can be seen in chrome react extension
+        root.render(library);
+    </script>
+
+</body>

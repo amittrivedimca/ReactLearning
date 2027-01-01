@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <title>React Lesson 2.3 Class Component - My Library</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script>
+        class Book {
+            constructor(title, author) {
+                this.title = title;
+                this.author = author;
+            }
+
+            toString(includeTitle = true) {
+                return `${includeTitle ? this.title : ''} - ${this.author}`;
+            }
+        }
+
+        class Film {
+            constructor(name, genre, blurb) {
+                this.name = name;
+                this.genre = genre;
+                this.blurb = blurb;
+            }
+
+            toString(includeName = true) {
+                return `${includeName ? this.name : ''} is a ${this.genre} film. ${this.blurb}`;
+            }
+        }     
+
+    </script>    
+
+    <!-- Same code as above using an import map to reuse URLs. -->
+    <script type="importmap">
+    {
+        "imports":{
+            "react" : "https://esm.sh/react",
+            "react-dom/client" : "https://esm.sh/react-dom/client" 
+        }
+    }
+    </script>
+
+    <script type="module">
+        import React from "react" // React is a class, uses alias importmap
+        import { createRoot } from "react-dom/client" // createRoot is a function
+
+        const Books = [
+            new Book('The Great Gatsby', 'F. Scott Fitzgerald'),
+            new Book('To Kill a Mockingbird', 'Harper Lee'),
+            new Book('1984', 'George Orwell')
+        ];
+
+        const Films = [
+            new Film('Inception', 'Science Fiction', 'A mind-bending thriller about dreams within dreams.'),
+            new Film('The Shawshank Redemption', 'Drama', 'A story of hope and friendship in a prison setting.'),
+            new Film('The Godfather', 'Crime', 'An epic tale of a mafia family and their rise to power.')
+        ];
+
+        //const filmList = React.createElement('ul', null,
+        //    Films.map((p, i) => React.createElement('li', { key: i, title: p.toString() }, p.name)) // render using data and map function                
+        //        );
+
+        //const bookList = React.createElement('ul', null,            
+        //    Books.map((p, i) => React.createElement('li', { key: i, title: p.toString() }, p.title)) 
+        //);
+
+        class ItemsList extends React.Component {
+            render() {
+
+                const isOrdered = this.props.isOrdered;
+                const films = this.props.films;
+                const books = this.props.books;
+
+                const isFilms = films && films.length > 0;
+                const items = isFilms ? films : books;
+
+                return React.createElement('div', null,
+                    
+                    React.createElement(isOrdered ? 'ol' : 'ul', null,
+                        items.map((item, i) =>
+                            React.createElement('li', { key: i, title: item.toString() }, item.toString())
+                        )
+                    )
+                );
+            }
+        } 
+
+        class TableList extends React.Component {
+            render() {                
+                const films = this.props.films;
+                const books = this.props.books;
+                const isFilms = films && films.length > 0;
+                const items = isFilms ? films : books;
+                return React.createElement('div', null,
+                    React.createElement('table', { border: '1', cellPadding: '3', cellSpacing: '0' },
+                        React.createElement(TableHead, { items: items }),                        
+                        React.createElement(TableBody, { items: items })
+                    )
+                );
+            }
+        }
+
+        class TableHead extends React.Component {
+            render() {                
+                const items = this.props.items;
+                const item = items && items.length > 0 ? items[0] : null;
+                return React.createElement('thead', { style: { backgroundColor: '#f2f2f2' } },
+                    React.createElement('tr', null,
+                        Object.keys(item).map((key, i) =>
+                            React.createElement('th', { key: i }, key.charAt(0).toUpperCase() + key.slice(1))
+                        )
+                        // React.createElement('th', null, isFilms ? 'Film Name' : 'Book Title'),
+                        // React.createElement('th', null, isFilms ? 'Genre' : 'Author'),
+                        // isFilms && React.createElement('th', null, 'Blurb')
+                    )
+                );
+            }
+        }
+
+        class TableBody extends React.Component {
+            render() {              
+                const items = this.props.items;
+                return React.createElement('tbody', null,
+                    items.map((item, i) =>
+                        React.createElement(TableRow, { key: i, item: item })
+                    )
+                );
+            }
+        }
+
+        class TableRow extends React.Component {
+            render() {
+                const item = this.props.item;
+                return React.createElement('tr', null,
+                    Object.keys(item).map((key, i) =>
+                        React.createElement('td', { key: i }, item[key])
+                    )
+                );
+            }
+        }
+        
+
+        class App extends React.Component {
+            render() {
+                return React.createElement('div', { 'id': 'libraryInfo', },
+                    // All Child under div
+                    React.createElement('h1', null, 'My Library'),
+                    React.createElement('h2', null, 'Films'),
+                    React.createElement(ItemsList, { films: Films, isOrdered: true }),
+                    React.createElement('h2', null, 'Films Table'),
+                    React.createElement(TableList, { films: Films }),
+                    React.createElement('hr', null),
+                    React.createElement('h2', null, 'Books'),
+                    React.createElement(ItemsList, { books: Books, isOrdered: false }),                                
+                    React.createElement('h2', null, 'Books Table'),
+                    React.createElement(TableList, { books: Books }),
+                );
+            }
+        }
+
+        
+
+        // // retailer contains virtual dom
+        // const library = React.createElement('div', { 'id': 'libraryInfo',},
+        //     // All Child under div
+        //     React.createElement('h1', null, 'My Library'),
+        //     React.createElement('h2', null, 'Films'),
+        //     //2. Child content ul
+        //     filmList,
+        //     React.createElement('h2', null, 'Books'),
+        //     bookList
+        // );
+
+        const app = React.createElement(App);
+
+        const root = createRoot(document.getElementById('root'));        
+        root.render(app);
+
+    </script>
+
+</body>
